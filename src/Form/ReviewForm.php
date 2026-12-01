@@ -20,9 +20,9 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class ReviewForm extends FormBase {
 
   public function __construct(
-    private readonly ProposalManager $manager,
-    private readonly DateFormatterInterface $dateFormatter,
-    private readonly EntityTypeManagerInterface $entityTypeManager,
+    protected ProposalManager $manager,
+    protected DateFormatterInterface $dateFormatter,
+    protected EntityTypeManagerInterface $entityTypeManager,
   ) {}
 
   /**

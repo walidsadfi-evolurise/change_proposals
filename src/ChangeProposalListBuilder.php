@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\change_proposals;
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityListBuilder;
@@ -132,8 +133,9 @@ class ChangeProposalListBuilder extends EntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  protected function getDefaultOperations(EntityInterface $entity) {
-    $operations = parent::getDefaultOperations($entity);
+  protected function getDefaultOperations(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL) {
+    // The second argument exists since Drupal 11.3; older parents ignore it.
+    $operations = parent::getDefaultOperations($entity, $cacheability);
     /** @var \Drupal\change_proposals\ChangeProposalInterface $entity */
     if ($entity->access('view')) {
       $operations['review'] = [

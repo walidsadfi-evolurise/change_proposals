@@ -31,5 +31,8 @@
     },
     "extra": {
         "installer-name": "change_proposals"
+    },
+    "require-dev": {
+        "drupal/mcp_server": "^2.0@beta"
     }
 }
