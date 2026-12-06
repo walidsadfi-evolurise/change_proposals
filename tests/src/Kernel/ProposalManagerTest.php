@@ -409,7 +409,7 @@ final class ProposalManagerTest extends KernelTestBase {
       FieldStorageConfig::create([
         'field_name' => 'body',
         'entity_type' => 'node',
-        'type' => 'text_with_summary',
+        'type' => 'text_long',
       ])->save();
     }
     foreach ($bundles as $bundle) {
