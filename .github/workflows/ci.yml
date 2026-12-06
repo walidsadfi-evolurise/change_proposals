@@ -57,7 +57,7 @@ jobs:
           BROWSERTEST_OUTPUT_DIRECTORY: /tmp
           SYMFONY_DEPRECATIONS_HELPER: disabled
         run: |
-          grep -n "bootstrap" web/core/phpunit.xml.dist || true; ls web/core/tests 2>&1 | head; find . -path ./node_modules -prune -o -name bootstrap.php -path "*tests*" -print 2>/dev/null | grep -v "/vendor/[a-z]*/[a-z-]*/vendor" | head; composer show "drupal/*" 2>/dev/null | head -20
+          if [ ! -d web/core/tests ]; then git clone -q --depth 1 --branch 12.0.0-rc1 https://github.com/drupal/drupal.git /tmp/core-src && cp -R /tmp/core-src/core/tests web/core/tests; fi
           mkdir -p web/sites/default/files web/sites/simpletest
           chmod -R 777 web/sites/default/files web/sites/simpletest
           vendor/bin/phpunit -c "$PWD/web/core/phpunit.xml.dist" web/modules/contrib/change_proposals
