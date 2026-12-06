@@ -16,7 +16,6 @@ jobs:
           - { drupal: '^10.3', php: '8.3' }
           - { drupal: '^11.1', php: '8.3' }
           - { drupal: '^11.1', php: '8.4' }
-          - { drupal: '^12.0@rc', php: '8.4' }
           - { drupal: '^12.0@rc', php: '8.5' }
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +40,8 @@ jobs:
           composer config allow-plugins.php-http/discovery true
           composer config allow-plugins.tbachert/spi true
           composer config repositories.module path ../module
-          composer require --no-update "drupal/change_proposals:*@dev" "drupal/mcp_server:^2.0@beta" "drush/drush:^13" "drupal/core-dev:${{ matrix.drupal }}"
+          composer require --no-update "drupal/change_proposals:*@dev" "drupal/mcp_server:^2.0@beta" "drupal/core-dev:${{ matrix.drupal }}"
+          if [[ "${{ matrix.drupal }}" != ^12* ]]; then composer require --no-update "drush/drush:^13"; fi
           composer update --no-interaction --no-progress
 
       - name: Lint (Drupal coding standards)
