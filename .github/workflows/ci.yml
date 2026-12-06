@@ -40,8 +40,8 @@ jobs:
           composer config allow-plugins.php-http/discovery true
           composer config allow-plugins.tbachert/spi true
           composer config repositories.module path ../module
-          composer require --no-update "drupal/change_proposals:*@dev" "drupal/mcp_server:^2.0@beta" "drupal/core-dev:${{ matrix.drupal }}"
-          if [[ "${{ matrix.drupal }}" != ^12* ]]; then composer require --no-update "drush/drush:^13"; fi
+          composer require --no-update "drupal/change_proposals:*@dev" "drupal/core-dev:${{ matrix.drupal }}"
+          if [[ "${{ matrix.drupal }}" != ^12* ]]; then composer require --no-update "drush/drush:^13" "drupal/mcp_server:^2.0@beta"; fi
           composer update --no-interaction --no-progress
 
       - name: Lint (Drupal coding standards)
