@@ -18,7 +18,7 @@
     },
     "require": {
         "php": ">=8.3",
-        "drupal/core": "^10.3 || ^11"
+        "drupal/core": "^10.3 || ^11 || ^12"
     },
     "suggest": {
         "drupal/mcp_server": "^2.0@beta — enable the change_proposals_mcp submodule to let MCP agents propose changes.",

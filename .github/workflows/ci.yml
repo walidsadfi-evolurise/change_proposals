@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, 1.x]
+    branches: [main, 1.x, 'test/**']
   pull_request:
 
 jobs:
@@ -16,6 +16,8 @@ jobs:
           - { drupal: '^10.3', php: '8.3' }
           - { drupal: '^11.1', php: '8.3' }
           - { drupal: '^11.1', php: '8.4' }
+          - { drupal: '^12.0@rc', php: '8.4' }
+          - { drupal: '^12.0@rc', php: '8.5' }
     steps:
       - uses: actions/checkout@v4
         with:
